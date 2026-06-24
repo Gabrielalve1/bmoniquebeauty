@@ -211,12 +211,17 @@ footer{background:#2c201b;color:var(--cream);padding:64px 0 28px}
   .hero-photo{order:-1;max-width:380px;margin:0 auto}
   .hero-photo .frame img{height:400px}
   .gallery,.testis{grid-template-columns:1fr 1fr}
-  .menu{position:fixed;inset:0 0 0 auto;width:78%;max-width:320px;background:var(--cream);flex-direction:column;justify-content:center;padding:40px;transform:translateX(100%);transition:transform .4s;box-shadow:var(--shadow);gap:26px}
-  .menu.open{transform:none}
+  .menu{position:fixed;top:0;right:0;bottom:0;width:80%;max-width:330px;height:100vh;background:var(--cream);flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 38px;transform:translateX(105%);transition:transform .42s cubic-bezier(.4,0,.1,1);box-shadow:-20px 0 60px -20px rgba(74,38,50,.5);gap:8px;border-left:3px solid var(--rose-l)}
+  .menu.open{transform:translateX(0)}
+  .menu a{font-size:18px;width:100%;padding:14px 0;border-bottom:1px solid rgba(232,155,174,.2)}
+  .menu a::after{display:none}
+  .menu a.btn{margin-top:18px;border-bottom:none;justify-content:center;width:100%;font-size:15px;padding:16px 26px}
   .menu-toggle{display:flex;z-index:60}
   .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-toggle.open span:nth-child(2){opacity:0}
   .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  body.nav-open{overflow:hidden}
+  body.nav-open::after{content:"";position:fixed;inset:0;background:rgba(74,38,50,.4);z-index:45;backdrop-filter:blur(2px)}
 }
 @media(max-width:900px){
   .show-grid{grid-template-columns:1fr}
@@ -224,13 +229,41 @@ footer{background:#2c201b;color:var(--cream);padding:64px 0 28px}
   .show-content{padding:48px 28px}
 }
 @media(max-width:600px){
-  section.pad{padding:70px 0}
+  .wrap{padding:0 18px}
+  section.pad{padding:64px 0}
   .show-media .col.tall{transform:none}
+  .show-media{min-height:300px}
   .prices{grid-template-columns:1fr}
   .gallery,.testis{grid-template-columns:1fr}
+  .gitem img{height:380px}
   .feats{grid-template-columns:1fr}
-  .hero-stats{gap:24px}
-  .brandmq b{font-size:22px}
+  .hero{min-height:auto;padding:30px 0 50px}
+  .hero-logo{height:92px}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .hero-stats{gap:0;justify-content:space-between;width:100%}
+  .hero-stats .s b{font-size:24px}
+  .hero-stats .s span{font-size:10px;letter-spacing:.08em}
+  .hero-photo .frame img{height:360px}
+  .brandmq{padding:18px 0}
+  .brandmq b{font-size:20px;padding:0 18px}
+  .topbar{font-size:10px;letter-spacing:.16em}
+  .head{margin-bottom:38px}
+  .gal-tabs{margin:-8px 0 30px;gap:8px}
+  .gal-tab{padding:10px 18px;font-size:12.5px}
+  .about-img img{height:420px}
+  .about-img .tag{right:auto;left:16px;top:16px;font-size:11px;padding:9px 16px}
+  .svc-cat{font-size:20px}
+  .svc-cat::before,.svc-cat::after{width:30px}
+  .show-content{padding:44px 22px}
+  .cta-sec{padding:80px 0}
+  .foot-grid{grid-template-columns:1fr;gap:30px;text-align:center}
+  .foot .brand{justify-content:center}
+  .foot-bot{flex-direction:column;text-align:center;gap:6px}
+  .wpp-float{width:54px;height:54px;bottom:18px;right:18px}
+  .nav .inner{height:64px}
+  .brand img{height:40px}
+  .brand b{font-size:16px}
 }
 </style>
 </head>
@@ -511,8 +544,10 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
 }));
 // mobile menu
 const tg=document.getElementById('toggle'),mn=document.getElementById('menu');
-tg.addEventListener('click',()=>{mn.classList.toggle('open');tg.classList.toggle('open')});
-mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');tg.classList.remove('open')}));
+function closeMenu(){mn.classList.remove('open');tg.classList.remove('open');document.body.classList.remove('nav-open');}
+tg.addEventListener('click',()=>{const o=mn.classList.toggle('open');tg.classList.toggle('open');document.body.classList.toggle('nav-open',o);});
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.body.addEventListener('click',e=>{if(document.body.classList.contains('nav-open')&&!mn.contains(e.target)&&!tg.contains(e.target))closeMenu();});
 </script>
 </body>
 </html>
